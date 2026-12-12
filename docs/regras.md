@@ -51,6 +51,7 @@ issues/               uma issue por arquivo
 .claude/agents/       apoio à revisão no Claude Code
 .claude/skills/       entrada do workflow no Claude Code
 .opencode/agents/     apoio à revisão no OpenCode
+.opencode/commands/   comandos da equipe no OpenCode
 src/janus/            runtime, um arquivo por componente
 src/janus/tools/      uma ferramenta por arquivo
 src/janus/util/       só comportamento usado por dois ou mais módulos

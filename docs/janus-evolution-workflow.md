@@ -5,7 +5,9 @@ Use este fluxo sob demanda para planejar uma fatia, revisar material ou acompanh
 ## Entrada
 
 - **Claude Code:** `/janus-evoluir revisar formato AGENTS.md`
-- **OpenCode:** `Siga docs/janus-evolution-workflow.md no modo revisar formato para AGENTS.md.`
+- **OpenCode:** `/coordenar revisar formato AGENTS.md`. O comando faz o despacho na sessão principal; o modo `implementar` pode delegar a frente ao `janus-executor`.
+
+No OpenCode, o coordenador `build` usa `openai/gpt-6.2-sol#medium`. Essa rota difere da Queli Arte; os cinco modelos dos subagentes continuam iguais aos do exemplo.
 
 Use o modo explícito. Sem ele, infira `revisar` ou `implementar` só de um pedido inequívoco; o padrão é `planejar`. Se faltar o objetivo, peça-o sem delegar. O modo não amplia autorização.
 
@@ -21,11 +23,13 @@ Use o modo explícito. Sem ele, infira `revisar` ou `implementar` só de um pedi
 2. Confirme o estado no contrato executável e nos testes. Separe especificação, revisão estática e resultado observado. Onde o objetivo envolver trajetória ou aprendizado, use [o protocolo de método](metodos.md). `old/` é referência histórica: cite apenas a evidência útil na issue, sem copiar arquivos nem transformar documentação antiga em requisito.
 3. Compare manter, evoluir ou substituir o caminho atual. Proponha a menor fatia com resultado mensurável, falhas cobertas e caminho de volta. Quando a atualidade de uma dependência afetar a escolha, confira versão travada, suporte e notas oficiais; registre fonte, data e compatibilidade.
 
-O `janus-critic` pode investigar o checkout em leitura. Dê-lhe uma pergunta, os caminhos permitidos e as referências; peça contrato observado, contraponto, impacto e teste que resolveria a lacuna. Use sessões independentes para perguntas de arquitetura, segurança ou evidência e não envie conclusões dos outros críticos antes do parecer. O escopo delegado não é isolamento: não use o perfil em material que exija recorte técnico sem um ambiente que o imponha.
+No OpenCode, o `janus-critic` usa `opencode/subq-savant-1.4-free` para leitura factual: receba fatos, contradições e lacunas a partir de trechos documentais higienizados, sem acesso ao checkout. O coordenador verifica código e testes. No Claude Code, o perfil de mesmo nome investiga o checkout usando só leitura e busca. Em ambos, dê uma pergunta, critério e referências; não envie conclusões dos outros críticos antes do parecer. Um escopo de caminhos indicado no texto não equivale a isolamento.
 
 ## 2. Pacote e auditoria
 
 O coordenador prepara o pacote; o `janus-auditor` julga apenas o material recebido; o revisor da equipe continua responsável pelo aceite da issue. Use **Plano** antes de implementar fatia de alto risco, **Entrega** antes de concluir uma implementação e **Formato** quando revisar ou alterar workflow, instruções ou prompts.
+
+No OpenCode, `janus-auditor` cuida de Plano e Entrega. Para Formato, `janus-revisor-prompts` recebe o pedido original, os critérios e as fontes; `janus-especialista-prompts-cego` recebe só ID, rascunho higienizado e fontes, sem autoria, histórico ou pareceres. O coordenador confronta os retornos depois das duas leituras e trata divergências materiais antes de aprovar. No Claude Code, o auditor cobre as três modalidades. Em ambos, as exclusões da issue prevalecem antes de delegar, mesmo em ambiente isolado.
 
 | Campo | Conteúdo |
 |---|---|
@@ -40,13 +44,15 @@ Em **Formato**, o auditor usa a régua da Queli Arte — mandato, independência
 
 ## 3. Retorno e aceite
 
-Aceite apenas parecer da tentativa vigente com o ID correto. Se faltar retorno válido, mantenha `PENDENTE`. Timeout, ociosidade e pedido de cancelamento não confirmam encerramento: espere o sinal terminal sem sondagem repetida. Uma nova tentativa por versão é permitida depois de confirmar encerramento e repetir com material suficiente; descarte retornos anteriores depois do novo despacho.
+Aceite apenas parecer da tentativa vigente com o ID correto. Se faltar retorno válido, aplique a ordem de decisão abaixo. Timeout, ociosidade e pedido de cancelamento não confirmam encerramento: espere o sinal terminal sem sondagem repetida. Uma nova tentativa por versão é permitida depois de confirmar encerramento e repetir com material suficiente; descarte retornos anteriores depois do novo despacho.
 
 Mudança no plano, diff, base, critérios ou entradas relevantes exige novo ID. Acrescentar evidência do mesmo estado não exige. Se houver trabalho concorrente capaz de mudar a fatia, aguarde liberação confirmada e confira o estado antes de fixar o pacote. Testes e aprovação precisam cobrir o estado entregue.
 
-- `BLOQUEADO`: defeito material demonstrado. Corrija dentro da issue ou leve a decisão ao mantenedor.
-- `PENDENTE`: falta evidência indispensável ou parecer válido. Não libera a etapa que exige aprovação.
-- `APROVADO`: todos os critérios obrigatórios estão cobertos no estado revisado. Não substitui QA, parecer de segurança ou aceite da equipe.
+Use o primeiro estado aplicável à versão vigente:
+
+1. `BLOQUEADO`: defeito material demonstrado por evidência válida, mesmo se faltar outra evidência ou parecer. Corrija dentro da issue ou leve a decisão ao mantenedor.
+2. `PENDENTE`: sem defeito demonstrado, falta evidência indispensável ou parecer válido, ou há divergência material não resolvida. Não libera a etapa que exige aprovação.
+3. `APROVADO`: todos os critérios obrigatórios e pareceres exigidos estão cobertos no estado revisado. Não substitui QA, parecer de segurança ou aceite da equipe.
 
 **Exemplo:** `V2 | Entrega | PENDENTE`: há prova de que uma proposta não executa o efeito antes da autorização, mas falta o resultado de interrupção exigido pela issue. A prova de interrupção no mesmo estado pode completar V2; mudar a configuração que afeta a execução cria V3.
 

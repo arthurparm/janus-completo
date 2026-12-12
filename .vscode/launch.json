@@ -1,0 +1,119 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Testes: Tudo (Python unittest)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "unittest",
+            "args": [
+                "discover",
+                "-s",
+                "tests/janus",
+                "-t",
+                ".",
+                "-v"
+            ],
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "subProcess": false
+        },
+        {
+            "name": "Testes: Cliente TS (node:test)",
+            "type": "node",
+            "request": "launch",
+            "runtimeArgs": [
+                "--experimental-strip-types",
+                "--test"
+            ],
+            "program": "${workspaceFolder}/tests/janus/test_supervision.ts",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        },
+        {
+            "name": "Testes: Arquivo Python atual",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "unittest",
+            "args": [
+                "${file}",
+                "-v"
+            ],
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "subProcess": false
+        },
+        {
+            "name": "Testes: Trajetória (test_trajectory.py)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "unittest",
+            "args": [
+                "tests/janus/test_trajectory.py",
+                "-v"
+            ],
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "subProcess": false
+        },
+        {
+            "name": "Testes: Ferramentas (tests/janus/tools)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "unittest",
+            "args": [
+                "discover",
+                "-s",
+                "tests/janus/tools",
+                "-t",
+                ".",
+                "-v"
+            ],
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "subProcess": false
+        },
+        {
+            "name": "Runtime: Janus (python -m janus)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "janus",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "subProcess": false
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Testar Tudo (Python + TypeScript)",
+            "configurations": [
+                "Testes: Tudo (Python unittest)",
+                "Testes: Cliente TS (node:test)"
+            ],
+            "stopAll": false
+        }
+    ]
+}
