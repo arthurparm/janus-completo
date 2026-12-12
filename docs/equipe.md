@@ -39,3 +39,13 @@ Cada papel é especialista no runtime de IA. Cargo genérico de software não ba
 - `old/` pode ser lido. O uso segue `docs/regras.md`. Copiar arquivo não entra.
 - Prompt não substitui portão, teste nem revisão.
 - O revisor é o último leitor. Estilo sem efeito no critério não reabre a issue.
+
+## Revisão editorial cega de issues
+
+Quando Arthur pedir essa revisão, siga a ordem do [índice](../issues/README.md) e avalie **uma issue por vez**. A revisão melhora a clareza dos requisitos e das provas; o aceite de produto continua com o revisor da equipe.
+
+1. Para **cada avaliação**, abra uma sessão filha nova do crítico, inclusive após corrigir uma versão. Antes de enviar a issue, confirme no contexto efetivo que não há ferramentas que deem acesso aos originais, anexos, histórico do coordenador ou pareceres anteriores. Se não for possível confirmar, deixe o despacho pendente, conforme o [workflow de evolução](janus-evolution-workflow.md#2-pacote-e-auditoria).
+2. Registre **na conversa da sessão filha** o prompt de revisão e o parecer. A checagem de isolamento não é o prompt de revisão. Envie somente a versão atual de uma issue, em recorte suficiente e higienizado, e o mesmo enunciado de avaliação usado nas outras tentativas. Não envie o diff, o parecer anterior, a autoria nem indique o que foi corrigido.
+3. Inclua **em cada prompt** os links e um resumo dos pontos usados de [OpenAI — Introducing Codex](https://openai.com/index/introducing-codex/) (escopo, orientação no repositório e testes) e [Atlassian — Acceptance Criteria](https://www.atlassian.com/work-management/project-management/acceptance-criteria) (resultados claros, observáveis e testáveis). Peça lacunas materiais com evidência e correção mínima, ou uma declaração explícita de que não há lacunas materiais.
+4. Confira o parecer contra o contrato e as provas do repositório. Aplique só as correções pertinentes à issue, verifique e faça o commit local. Se houver correção, envie a versão atual a **outro crítico em sessão nova**, com as mesmas instruções e sem os achados anteriores. Não edite apenas para obter aprovação se o parecer atribuir à issue um requisito que não existe.
+5. Avance para a próxima issue quando a sessão filha registrar um parecer sem lacunas materiais para o texto vigente. Informe o ID da sessão, a revisão verificada e as provas executadas. Não trate uma correção aplicada como aprovada antes dessa avaliação.
