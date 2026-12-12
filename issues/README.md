@@ -64,3 +64,7 @@ JAN-016 registra onde o parecer de cybersecurity fica. Não segura JAN-004 nem J
 JAN-015 registra o produtor do texto da pendência. Não segura JAN-003.
 
 Arthur prioriza e aprova efeito irreversível. A equipe não muda essa fila sozinha.
+
+## Apoio à equipe
+
+[JAN-039](JAN-039.md) registra a integração do workflow aos editores, fora da fila de fases do produto.

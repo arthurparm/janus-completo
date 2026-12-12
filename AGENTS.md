@@ -19,6 +19,8 @@ Fonte de verdade: `docs/metas.md`, `docs/objetivos.md`, `docs/aprendizado.md`, `
 
 O produto é uma IA livre que aprende e se autoevolui. A fase A entrega o substrato. Não entregue M6 ou M7 como se já existissem.
 
+Para planejar uma evolução ou auditar plano, entrega ou instruções sob demanda no OpenCode ou Claude Code, use [o workflow de evolução](docs/janus-evolution-workflow.md). O aceite da issue continua no fluxo da [equipe](docs/equipe.md).
+
 ## Invariantes
 
 - O modelo propõe. Código determinístico executa.

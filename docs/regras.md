@@ -48,6 +48,9 @@ docs/                 desenho, método e regras
 issues/               uma issue por arquivo
 .grok/agents/         papéis da equipe
 .grok/workflows/      comandos
+.claude/agents/       apoio à revisão no Claude Code
+.claude/skills/       entrada do workflow no Claude Code
+.opencode/agents/     apoio à revisão no OpenCode
 src/janus/            runtime, um arquivo por componente
 src/janus/tools/      uma ferramenta por arquivo
 src/janus/util/       só comportamento usado por dois ou mais módulos
@@ -74,6 +77,8 @@ client/supervisao/    pendência, aprovar, negar, interromper
 | API que o cliente chama | `src/janus/api.py` |
 
 `src/janus/__init__.py` só reexporta. Lógica não mora nele. `src/janus/__main__.py` só chama `main` de `entry.py`. `src/janus/util/` não é gaveta: o nome do arquivo é o comportamento, e um util de um único uso não existe. `codec.py` é o texto compartilhado. `pairs.py` é o par de argumentos da proposta e da decisão.
+
+`CLAUDE.md` importa o `AGENTS.md` e descreve a entrada no Claude Code. Os perfis desses clientes são ferramentas da equipe, fora do runtime.
 
 Teste de `src/janus/gate.py` fica em `tests/janus/test_gate.py`. O cliente não contém portão, peso nem ferramenta. A raiz do repositório não recebe módulo solto.
 
