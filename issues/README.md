@@ -1,6 +1,6 @@
 # Issues
 
-Uma issue avança um objetivo. A fase A fecha antes da B. Melhoria opcional fica em `docs/melhorias.md`.
+Uma issue avança um objetivo. A fase A fecha antes da B. O [roadmap](../docs/roadmap.md) organiza os marcos do produto. Melhoria opcional fica em `docs/melhorias.md`.
 
 Ordem da fase A: JAN-001, JAN-002 e JAN-003 podem avançar juntas depois que JAN-001 fixar o contrato da API. JAN-004 e JAN-005 leem o traço real. JAN-012 é documentação e critério; não substitui JAN-001 e não implementa runtime. JAN-006 fecha a fase A. JAN-013 registra aprovar e negar sem executar a escrita; não substitui JAN-006 e não abre a fase F. JAN-007 em diante esperam esse aceite.
 
@@ -42,7 +42,7 @@ A coluna Jira aponta o item criado em 2026-11-25 a partir do commit `5265f59e`. 
 | [JAN-038](JAN-038.md) | arquiteto | A | regras 1 e 8 | aberta, aguarda decisão sobre JAN-006 | — |
 | [JAN-006](JAN-006.md) | revisor | A | O1–O7 | aberta, bloqueada em B13 a B17 | [JAN-6](https://arthurparaisomar.atlassian.net/browse/JAN-6) |
 | [JAN-007](JAN-007.md) | dev-backend | B | O8–O11 | aberta, depois de JAN-006 | [JAN-7](https://arthurparaisomar.atlassian.net/browse/JAN-7) |
-| [JAN-008](JAN-008.md) | dev-backend | C | O12–O16 | aberta, depois de JAN-007 | [JAN-8](https://arthurparaisomar.atlassian.net/browse/JAN-8) |
+| [JAN-008](JAN-008.md) | dev-backend | C | O12–O16, O24 | aberta, depois de JAN-007 | [JAN-8](https://arthurparaisomar.atlassian.net/browse/JAN-8) |
 | [JAN-009](JAN-009.md) | dev-backend | D | O17–O19 | aberta, depois de JAN-008 | [JAN-9](https://arthurparaisomar.atlassian.net/browse/JAN-9) |
 | [JAN-010](JAN-010.md) | cybersecurity | E | O20 O21 | aberta, depois de JAN-009 | [JAN-10](https://arthurparaisomar.atlassian.net/browse/JAN-10) |
 | [JAN-011](JAN-011.md) | arquiteto | F | O22 O23 | aberta, depois de JAN-010 | [JAN-11](https://arthurparaisomar.atlassian.net/browse/JAN-11) |
@@ -68,3 +68,5 @@ Arthur prioriza e aprova efeito irreversível. A equipe não muda essa fila sozi
 ## Apoio à equipe
 
 [JAN-039](JAN-039.md) registra a integração do workflow aos editores, fora da fila de fases do produto.
+
+[JAN-040](JAN-040.md) registra o desenho do roadmap, fora da fila de implementação.

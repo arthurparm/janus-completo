@@ -158,3 +158,4 @@ O cliente lista pendências e envia aprovar, negar ou interromper. A escolha de 
 | D6 | `old/` é pedreira, não requisito | Copiar arquivo antigo para a árvore nova |
 | D7 | Autoevolução em classes L1–L4 | Janus editar prompt, portão ou allowlist |
 | D8 | Aprendiz linear com teto de passo | Tratar texto de reflexão como atualização de peso |
+| D9 | Priorizar habilidade que persiste no aprendiz próprio; se testadas, múltiplas vozes só colaboram na formação da proposta sob D1 | Debate de várias rodadas ou nova implementação do aprendiz antes de medir o caso simples |

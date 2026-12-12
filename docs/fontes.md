@@ -49,6 +49,17 @@ Fontes abertas para [especialistas.md](especialistas.md). Nenhuma delas autoriza
 | [Greshake et al., *Indirect prompt injection*](https://arxiv.org/abs/2302.12173), AISec 2023 | Conteúdo recuperado entra como instrução. Controle é o portão, não o modelo distinguir sozinho |
 | [Wallace et al., *The Instruction Hierarchy*](https://arxiv.org/abs/2404.13208), arXiv:2404.13208, 2024 | Hierarquia treinada no modelo não é o nosso controle. O artigo reporta ganho de robustez em GPT-3.5. Não adotamos o treino |
 
+## Aprendizado próprio e deliberação
+
+Fontes primárias consultadas em 12 dez 2026 para o [roadmap](roadmap.md). Os resultados são dos experimentos dos autores.
+
+| Fonte | Uso e limite no Janus |
+|---|---|
+| [Wang et al., *Self-Consistency Improves Chain of Thought Reasoning in Language Models*](https://arxiv.org/abs/2203.11171), 2022 | Várias amostras de um só modelo podem melhorar o raciocínio. Motiva o controle A+A antes de atribuir um ganho à diversidade A+B. |
+| [Choi, Zhu e Li, *Debate or Vote*](https://arxiv.org/abs/2508.17536), 2025 | A votação explicou a maior parte dos ganhos nos sete benchmarks do estudo. Motiva testar a seleção simples antes do debate; não decide o resultado no Janus. |
+| [*MemRL: Self-Evolving Agents via Runtime Reinforcement Learning on Episodic Memory*](https://arxiv.org/abs/2601.03192), 2026 | Os autores relatam ganhos ao aprender a utilidade de experiências com o LLM congelado. Precedente para separar a voz daquilo que melhora; não prova retenção entre fornecedores. |
+| [Hinton, Vinyals e Dean, *Distilling the Knowledge in a Neural Network*](https://arxiv.org/abs/1503.02531), 2015 | Transferência de desempenho para um modelo menor em tarefas delimitadas. Motiva investigar uma rede pequena quando houver limite mensurável do linear. |
+
 ## Qualidade de organização
 
 Fontes abertas para a regra 8 de [regras.md](regras.md). Nenhuma delas manda reescrever teste já aceito, trocar o runner, nem tratar suíte verde como aprendizado.

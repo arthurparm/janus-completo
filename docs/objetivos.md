@@ -32,6 +32,7 @@ Cada objetivo cabe em teste. A fase A é o corte que a equipe implementa primeir
 | O14 | O peso sobrevive à voz | O mesmo arquivo de peso é lido por dois adaptadores | M1 M6 |
 | O15 | Um evento não vira política | Delta acima de `learning_rate_cap` é recusado | M6 |
 | O16 | Rollback restaura a versão | Depois de `rollback`, `propose` usa o peso anterior | M6 M7 |
+| O24 | Uma habilidade melhora com aprendizado próprio | Em casos inéditos de seleção de evidência por versão, o aprendiz atualizado resolve mais casos corretamente sem consultar a voz do que o congelado, dentro dos limites pré-registrados de erro e orçamento. O ganho permanece ao trocar a voz e as sondas não regridem | M1 M5 M6 |
 
 ## Fase D — autoevolução
 

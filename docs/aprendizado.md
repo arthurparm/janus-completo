@@ -10,7 +10,7 @@ O tempo é longo. Cada fase abaixo já está especificada. Nenhuma fase posterio
 
 ## O que conta como aprender
 
-Aprender é uma mudança de peso ou de registro próprio, medida no próximo `propose`, estável depois da troca de modelo.
+Aprender é uma mudança de peso ou de registro próprio que melhora propostas em casos separados do treino, comparada ao estado congelado. O ganho delimitado pelo ensaio continua depois da troca de modelo.
 
 Não conta:
 
@@ -23,7 +23,7 @@ Conta:
 
 - Um resultado verificado entra em `Experience`.
 - O aprendiz aceita ou recusa o `update` com motivo.
-- A versão nova do peso muda a proposta seguinte.
+- A versão nova do peso melhora as propostas pelo critério pré-registrado, sem regressão das sondas.
 - A versão antiga continua restaurável.
 
 ## Registros
@@ -159,7 +159,7 @@ Janus tem um orçamento configurado para trabalho interno: gravar meta, refletir
 
 ## Fases
 
-A ordem é a dependência. O calendário não está prometido.
+A ordem é a dependência. O [roadmap](roadmap.md) liga as fases às issues e separa as hipóteses opcionais. O calendário não está prometido.
 
 | Fase | O que passa a existir | O que ainda não existe |
 |---|---|---|

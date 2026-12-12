@@ -9,6 +9,7 @@ IA livre que aprende e se autoevolui. O modelo é a voz. O que aprende fica em p
 | Peça | Arquivo |
 |---|---|
 | Equipe e handoff | [docs/equipe.md](docs/equipe.md) |
+| Roadmap e marcos de evolução | [docs/roadmap.md](docs/roadmap.md) |
 | Metas | [docs/metas.md](docs/metas.md) |
 | Objetivos | [docs/objetivos.md](docs/objetivos.md) |
 | Liberdade, aprendizado, autoevolução | [docs/aprendizado.md](docs/aprendizado.md) |
