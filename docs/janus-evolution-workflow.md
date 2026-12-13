@@ -7,7 +7,7 @@ Use este fluxo sob demanda para planejar uma fatia, revisar material ou acompanh
 - **Claude Code:** `/janus-evoluir revisar formato AGENTS.md`
 - **OpenCode:** `/coordenar revisar formato AGENTS.md`. O comando faz o despacho na sessão principal; o modo `implementar` pode delegar a frente ao `janus-executor`.
 
-No OpenCode, o coordenador `build` usa `openai/gpt-6.2-sol#medium`. Essa rota difere da Queli Arte; os cinco modelos dos subagentes continuam iguais aos do exemplo.
+No OpenCode, o coordenador `build` usa `openai/gpt-6.2-sol#medium`. As rotas dos subagentes estão na tabela do [`/coordenar`](../.opencode/commands/coordenar.md).
 
 Use o modo explícito. Sem ele, infira `revisar` ou `implementar` só de um pedido inequívoco; o padrão é `planejar`. Se faltar o objetivo, peça-o sem delegar. O modo não amplia autorização.
 
@@ -23,7 +23,7 @@ Use o modo explícito. Sem ele, infira `revisar` ou `implementar` só de um pedi
 2. Confirme o estado no contrato executável e nos testes. Separe especificação, revisão estática e resultado observado. Onde o objetivo envolver trajetória ou aprendizado, use [o protocolo de método](metodos.md). `old/` é referência histórica: cite apenas a evidência útil na issue, sem copiar arquivos nem transformar documentação antiga em requisito.
 3. Compare manter, evoluir ou substituir o caminho atual. Proponha a menor fatia com resultado mensurável, falhas cobertas e caminho de volta. Quando a atualidade de uma dependência afetar a escolha, confira versão travada, suporte e notas oficiais; registre fonte, data e compatibilidade.
 
-No OpenCode, o `janus-critic` usa `opencode/subq-savant-1.4-free` para leitura factual: receba fatos, contradições e lacunas a partir de trechos documentais higienizados, sem acesso ao checkout. O coordenador verifica código e testes. No Claude Code, o perfil de mesmo nome investiga o checkout usando só leitura e busca. Em ambos, dê uma pergunta, critério e referências; não envie conclusões dos outros críticos antes do parecer. Um escopo de caminhos indicado no texto não equivale a isolamento.
+No OpenCode, o `janus-critic` usa `nvidia/nvidia/nemotron-3-ultra-550b-a55b` para leitura factual: receba fatos, contradições e lacunas a partir de trechos documentais higienizados, sem acesso ao checkout. O coordenador verifica código e testes. No Claude Code, o perfil de mesmo nome investiga o checkout usando só leitura e busca. Em ambos, dê uma pergunta, critério e referências; não envie conclusões dos outros críticos antes do parecer. Um escopo de caminhos indicado no texto não equivale a isolamento.
 
 ## 2. Pacote e auditoria
 

@@ -13,7 +13,7 @@ Confirme que a sessão atual usa `build` com `openai/gpt-6.2-sol#medium`. Antes 
 
 | Subagente                         | Modelo                                                   |
 | --------------------------------- | -------------------------------------------------------- |
-| `janus-critic`                    | `opencode/subq-savant-1.4-free`                          |
+| `janus-critic`                    | `nvidia/nvidia/nemotron-3-ultra-550b-a55b`               |
 | `janus-executor`                  | `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b#thinking` |
 | `janus-auditor`                   | `nvidia/nvidia/nemotron-3-ultra-550b-a55b`               |
 | `janus-revisor-prompts`           | `openai/gpt-6.2-sol#high`                                |

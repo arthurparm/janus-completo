@@ -1,7 +1,7 @@
 ---
 description: Confronta requisitos e documentação fornecidos pelo coordenador, sem acesso ao checkout.
 mode: subagent
-model: opencode/subq-savant-1.4-free
+model: nvidia/nvidia/nemotron-3-ultra-550b-a55b
 permissions:
   - action: "*"
     resource: "*"
